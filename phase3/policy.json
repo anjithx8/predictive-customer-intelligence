@@ -1,0 +1,11 @@
+{
+  "version": "1",
+  "priority": ["avoid_discount", "cart_reminder", "checkout_assistance", "recommend_products", "retention"],
+  "min_events": 3,
+  "cart_idle_minutes": 30,
+  "retention_idle_minutes": 1440,
+  "cooldown_minutes": 1440,
+  "weekly_limit": 3,
+  "valid_minutes": 15,
+  "experiment": null
+}

@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Strata · Customer Intelligence</title>
+<link rel="stylesheet" href="/static/design.css">
+<script defer src="/static/visual.js"></script><script defer src="/static/dashboard.js"></script><script defer src="/static/events.js"></script></head>
+<body><aside>
+<div class="brand"><svg width="34" height="36" viewBox="0 0 36 36"><path fill="#583af0" d="m1 12 17-10 17 10-17 10z"/><path fill="#896ef9" d="m1 19 6-3.5 11 6.5 11-6.5 6 3.5-17 10z"/><path fill="#b19fff" d="m1 26 6-3.5 11 6.5 11-6.5 6 3.5-17 10z"/></svg>Strata</div>
+<div class="navlabel">WORKSPACE</div><nav></nav>
+<div class="bottom"><a href="http://127.0.0.1:5050/" target="_blank" rel="noopener" id="shop">Open demo store ↗</a>
+<div class="profile"><b>CI</b><div>Customer Intelligence<small>Local workspace</small></div></div></div></aside>
+<div class="workspace"><header><div id="crumb"></div><div class="right"><span id="status" role="status"></span><button id="refresh" title="Refresh data" aria-label="Refresh data"></button>
+<button id="export">Export CSV</button></div></header>
+<main><div class="heading"><div><h1></h1><div id="subtitle"></div></div>
+<div class="tools"><select id="source" aria-label="Data source"><option value="archive">RetailRocket · Historical</option><option value="live">Live demo · SQLite</option></select>
+<details id="range"><summary></summary><form id="dates"><label>From<input type="date" required id="start"></label><label>Through<input type="date" required id="end"></label>
+<div class="row"><button type="button" data-days="7">7 days</button><button type="button" data-days="30">30 days</button></div>
+<button class="primary">Apply dates</button><small>UTC · Maximum 366 days</small></form></details></div></div>
+<div id="screen"></div>
+</main></div><div id="tip" hidden></div></body></html>

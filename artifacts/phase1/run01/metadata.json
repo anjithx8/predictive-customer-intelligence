@@ -1,0 +1,676 @@
+{
+  "python": "3.12.10",
+  "pandas": "3.0.5",
+  "numpy": "2.5.3",
+  "sklearn": "1.9.1",
+  "xgboost": "3.4.1",
+  "joblib": "1.6.0",
+  "candidates": [
+    {
+      "task": "purchase_intent",
+      "algorithm": "logistic_regression",
+      "threshold": 0.999968409538269,
+      "feature_columns": [
+        "total_events",
+        "num_views",
+        "num_addtocart",
+        "num_transactions",
+        "num_unique_items",
+        "num_sessions",
+        "avg_events_per_session",
+        "avg_session_duration_sec",
+        "view_to_cart_rate",
+        "cart_to_purchase_rate",
+        "active_days",
+        "recency_days"
+      ],
+      "horizon_days": 7,
+      "validation_objective": "f1",
+      "validation_score": 0.09981515711645102,
+      "seed": 42,
+      "history_days": 30,
+      "dates": [
+        [
+          "2015-06-02",
+          "2015-06-09",
+          "2015-06-16",
+          "2015-06-23",
+          "2015-06-30",
+          "2015-07-07",
+          "2015-07-14"
+        ],
+        [
+          "2015-07-21",
+          "2015-07-28"
+        ],
+        [
+          "2015-08-04",
+          "2015-08-11",
+          "2015-08-18"
+        ]
+      ],
+      "params": {
+        "memory": null,
+        "steps": [
+          [
+            "standardscaler",
+            "StandardScaler()"
+          ],
+          [
+            "logisticregression",
+            "LogisticRegression(class_weight='balanced', max_iter=400, random_state=42)"
+          ]
+        ],
+        "transform_input": null,
+        "verbose": false,
+        "standardscaler": "StandardScaler()",
+        "logisticregression": "LogisticRegression(class_weight='balanced', max_iter=400, random_state=42)",
+        "standardscaler__copy": true,
+        "standardscaler__with_mean": true,
+        "standardscaler__with_std": true,
+        "logisticregression__C": 1.0,
+        "logisticregression__class_weight": "balanced",
+        "logisticregression__dual": false,
+        "logisticregression__fit_intercept": true,
+        "logisticregression__intercept_scaling": 1,
+        "logisticregression__l1_ratio": 0.0,
+        "logisticregression__max_iter": 400,
+        "logisticregression__n_jobs": null,
+        "logisticregression__penalty": "deprecated",
+        "logisticregression__random_state": 42,
+        "logisticregression__solver": "lbfgs",
+        "logisticregression__tol": 0.0001,
+        "logisticregression__verbose": 0,
+        "logisticregression__warm_start": false
+      }
+    },
+    {
+      "task": "purchase_intent",
+      "algorithm": "random_forest",
+      "threshold": 0.8432348234046788,
+      "feature_columns": [
+        "total_events",
+        "num_views",
+        "num_addtocart",
+        "num_transactions",
+        "num_unique_items",
+        "num_sessions",
+        "avg_events_per_session",
+        "avg_session_duration_sec",
+        "view_to_cart_rate",
+        "cart_to_purchase_rate",
+        "active_days",
+        "recency_days"
+      ],
+      "horizon_days": 7,
+      "validation_objective": "f1",
+      "validation_score": 0.10193826274228285,
+      "seed": 42,
+      "history_days": 30,
+      "dates": [
+        [
+          "2015-06-02",
+          "2015-06-09",
+          "2015-06-16",
+          "2015-06-23",
+          "2015-06-30",
+          "2015-07-07",
+          "2015-07-14"
+        ],
+        [
+          "2015-07-21",
+          "2015-07-28"
+        ],
+        [
+          "2015-08-04",
+          "2015-08-11",
+          "2015-08-18"
+        ]
+      ],
+      "params": {
+        "bootstrap": true,
+        "ccp_alpha": 0.0,
+        "class_weight": "balanced_subsample",
+        "criterion": "gini",
+        "max_depth": 14,
+        "max_features": "sqrt",
+        "max_leaf_nodes": null,
+        "max_samples": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 8,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_estimators": 80,
+        "n_jobs": 5,
+        "oob_score": false,
+        "random_state": 42,
+        "verbose": 0,
+        "warm_start": false
+      }
+    },
+    {
+      "task": "purchase_intent",
+      "algorithm": "xgboost",
+      "threshold": 0.6762599945068359,
+      "feature_columns": [
+        "total_events",
+        "num_views",
+        "num_addtocart",
+        "num_transactions",
+        "num_unique_items",
+        "num_sessions",
+        "avg_events_per_session",
+        "avg_session_duration_sec",
+        "view_to_cart_rate",
+        "cart_to_purchase_rate",
+        "active_days",
+        "recency_days"
+      ],
+      "horizon_days": 7,
+      "validation_objective": "f1",
+      "validation_score": 0.14963503649635038,
+      "seed": 42,
+      "history_days": 30,
+      "dates": [
+        [
+          "2015-06-02",
+          "2015-06-09",
+          "2015-06-16",
+          "2015-06-23",
+          "2015-06-30",
+          "2015-07-07",
+          "2015-07-14"
+        ],
+        [
+          "2015-07-21",
+          "2015-07-28"
+        ],
+        [
+          "2015-08-04",
+          "2015-08-11",
+          "2015-08-18"
+        ]
+      ],
+      "params": {
+        "objective": "binary:logistic",
+        "base_score": null,
+        "booster": null,
+        "callbacks": null,
+        "colsample_bylevel": null,
+        "colsample_bynode": null,
+        "colsample_bytree": null,
+        "device": null,
+        "early_stopping_rounds": 18,
+        "enable_categorical": true,
+        "eval_metric": "aucpr",
+        "feature_types": null,
+        "feature_weights": null,
+        "gamma": null,
+        "grow_policy": null,
+        "importance_type": null,
+        "interaction_constraints": null,
+        "learning_rate": 0.08,
+        "max_bin": null,
+        "max_cat_threshold": null,
+        "max_cat_to_onehot": null,
+        "max_delta_step": null,
+        "max_depth": 5,
+        "max_leaves": null,
+        "min_child_weight": null,
+        "missing": null,
+        "monotone_constraints": null,
+        "multi_strategy": null,
+        "n_estimators": 180,
+        "n_jobs": 5,
+        "num_parallel_tree": null,
+        "random_state": 42,
+        "reg_alpha": null,
+        "reg_lambda": null,
+        "sampling_method": null,
+        "scale_pos_weight": 32.74266773896257,
+        "subsample": null,
+        "tree_method": "hist",
+        "validate_parameters": null,
+        "verbosity": null
+      },
+      "best_iteration": 31
+    },
+    {
+      "task": "conversion",
+      "algorithm": "logistic_regression",
+      "threshold": 0.9999998807907104,
+      "feature_columns": [
+        "total_events",
+        "num_views",
+        "num_addtocart",
+        "num_transactions",
+        "num_unique_items",
+        "num_sessions",
+        "avg_events_per_session",
+        "avg_session_duration_sec",
+        "view_to_cart_rate",
+        "cart_to_purchase_rate",
+        "active_days",
+        "recency_days"
+      ],
+      "horizon_days": 7,
+      "validation_objective": "f1",
+      "validation_score": 0.09312638580931264,
+      "seed": 42,
+      "history_days": 30,
+      "dates": [
+        [
+          "2015-06-02",
+          "2015-06-09",
+          "2015-06-16",
+          "2015-06-23",
+          "2015-06-30",
+          "2015-07-07",
+          "2015-07-14"
+        ],
+        [
+          "2015-07-21",
+          "2015-07-28"
+        ],
+        [
+          "2015-08-04",
+          "2015-08-11",
+          "2015-08-18"
+        ]
+      ],
+      "params": {
+        "memory": null,
+        "steps": [
+          [
+            "standardscaler",
+            "StandardScaler()"
+          ],
+          [
+            "logisticregression",
+            "LogisticRegression(class_weight='balanced', max_iter=400, random_state=42)"
+          ]
+        ],
+        "transform_input": null,
+        "verbose": false,
+        "standardscaler": "StandardScaler()",
+        "logisticregression": "LogisticRegression(class_weight='balanced', max_iter=400, random_state=42)",
+        "standardscaler__copy": true,
+        "standardscaler__with_mean": true,
+        "standardscaler__with_std": true,
+        "logisticregression__C": 1.0,
+        "logisticregression__class_weight": "balanced",
+        "logisticregression__dual": false,
+        "logisticregression__fit_intercept": true,
+        "logisticregression__intercept_scaling": 1,
+        "logisticregression__l1_ratio": 0.0,
+        "logisticregression__max_iter": 400,
+        "logisticregression__n_jobs": null,
+        "logisticregression__penalty": "deprecated",
+        "logisticregression__random_state": 42,
+        "logisticregression__solver": "lbfgs",
+        "logisticregression__tol": 0.0001,
+        "logisticregression__verbose": 0,
+        "logisticregression__warm_start": false
+      }
+    },
+    {
+      "task": "conversion",
+      "algorithm": "random_forest",
+      "threshold": 0.818715004768521,
+      "feature_columns": [
+        "total_events",
+        "num_views",
+        "num_addtocart",
+        "num_transactions",
+        "num_unique_items",
+        "num_sessions",
+        "avg_events_per_session",
+        "avg_session_duration_sec",
+        "view_to_cart_rate",
+        "cart_to_purchase_rate",
+        "active_days",
+        "recency_days"
+      ],
+      "horizon_days": 7,
+      "validation_objective": "f1",
+      "validation_score": 0.09544468546637744,
+      "seed": 42,
+      "history_days": 30,
+      "dates": [
+        [
+          "2015-06-02",
+          "2015-06-09",
+          "2015-06-16",
+          "2015-06-23",
+          "2015-06-30",
+          "2015-07-07",
+          "2015-07-14"
+        ],
+        [
+          "2015-07-21",
+          "2015-07-28"
+        ],
+        [
+          "2015-08-04",
+          "2015-08-11",
+          "2015-08-18"
+        ]
+      ],
+      "params": {
+        "bootstrap": true,
+        "ccp_alpha": 0.0,
+        "class_weight": "balanced_subsample",
+        "criterion": "gini",
+        "max_depth": 14,
+        "max_features": "sqrt",
+        "max_leaf_nodes": null,
+        "max_samples": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 8,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_estimators": 80,
+        "n_jobs": 5,
+        "oob_score": false,
+        "random_state": 42,
+        "verbose": 0,
+        "warm_start": false
+      }
+    },
+    {
+      "task": "conversion",
+      "algorithm": "xgboost",
+      "threshold": 0.6857935190200806,
+      "feature_columns": [
+        "total_events",
+        "num_views",
+        "num_addtocart",
+        "num_transactions",
+        "num_unique_items",
+        "num_sessions",
+        "avg_events_per_session",
+        "avg_session_duration_sec",
+        "view_to_cart_rate",
+        "cart_to_purchase_rate",
+        "active_days",
+        "recency_days"
+      ],
+      "horizon_days": 7,
+      "validation_objective": "f1",
+      "validation_score": 0.15347721822541965,
+      "seed": 42,
+      "history_days": 30,
+      "dates": [
+        [
+          "2015-06-02",
+          "2015-06-09",
+          "2015-06-16",
+          "2015-06-23",
+          "2015-06-30",
+          "2015-07-07",
+          "2015-07-14"
+        ],
+        [
+          "2015-07-21",
+          "2015-07-28"
+        ],
+        [
+          "2015-08-04",
+          "2015-08-11",
+          "2015-08-18"
+        ]
+      ],
+      "params": {
+        "objective": "binary:logistic",
+        "base_score": null,
+        "booster": null,
+        "callbacks": null,
+        "colsample_bylevel": null,
+        "colsample_bynode": null,
+        "colsample_bytree": null,
+        "device": null,
+        "early_stopping_rounds": 18,
+        "enable_categorical": true,
+        "eval_metric": "aucpr",
+        "feature_types": null,
+        "feature_weights": null,
+        "gamma": null,
+        "grow_policy": null,
+        "importance_type": null,
+        "interaction_constraints": null,
+        "learning_rate": 0.08,
+        "max_bin": null,
+        "max_cat_threshold": null,
+        "max_cat_to_onehot": null,
+        "max_delta_step": null,
+        "max_depth": 5,
+        "max_leaves": null,
+        "min_child_weight": null,
+        "missing": null,
+        "monotone_constraints": null,
+        "multi_strategy": null,
+        "n_estimators": 180,
+        "n_jobs": 5,
+        "num_parallel_tree": null,
+        "random_state": 42,
+        "reg_alpha": null,
+        "reg_lambda": null,
+        "sampling_method": null,
+        "scale_pos_weight": 51.48246991627483,
+        "subsample": null,
+        "tree_method": "hist",
+        "validate_parameters": null,
+        "verbosity": null
+      },
+      "best_iteration": 28
+    },
+    {
+      "task": "churn",
+      "algorithm": "logistic_regression",
+      "threshold": 0.2942369282245636,
+      "feature_columns": [
+        "total_events",
+        "num_views",
+        "num_addtocart",
+        "num_transactions",
+        "num_unique_items",
+        "num_sessions",
+        "avg_events_per_session",
+        "avg_session_duration_sec",
+        "view_to_cart_rate",
+        "cart_to_purchase_rate",
+        "active_days",
+        "recency_days"
+      ],
+      "horizon_days": 30,
+      "validation_objective": "macro_f1",
+      "validation_score": 0.5953078236676507,
+      "seed": 42,
+      "history_days": 30,
+      "dates": [
+        [
+          "2015-06-02",
+          "2015-06-09"
+        ],
+        [
+          "2015-07-14"
+        ],
+        [
+          "2015-08-18"
+        ]
+      ],
+      "params": {
+        "memory": null,
+        "steps": [
+          [
+            "standardscaler",
+            "StandardScaler()"
+          ],
+          [
+            "logisticregression",
+            "LogisticRegression(class_weight='balanced', max_iter=400, random_state=42)"
+          ]
+        ],
+        "transform_input": null,
+        "verbose": false,
+        "standardscaler": "StandardScaler()",
+        "logisticregression": "LogisticRegression(class_weight='balanced', max_iter=400, random_state=42)",
+        "standardscaler__copy": true,
+        "standardscaler__with_mean": true,
+        "standardscaler__with_std": true,
+        "logisticregression__C": 1.0,
+        "logisticregression__class_weight": "balanced",
+        "logisticregression__dual": false,
+        "logisticregression__fit_intercept": true,
+        "logisticregression__intercept_scaling": 1,
+        "logisticregression__l1_ratio": 0.0,
+        "logisticregression__max_iter": 400,
+        "logisticregression__n_jobs": null,
+        "logisticregression__penalty": "deprecated",
+        "logisticregression__random_state": 42,
+        "logisticregression__solver": "lbfgs",
+        "logisticregression__tol": 0.0001,
+        "logisticregression__verbose": 0,
+        "logisticregression__warm_start": false
+      }
+    },
+    {
+      "task": "churn",
+      "algorithm": "random_forest",
+      "threshold": 0.2895203518375782,
+      "feature_columns": [
+        "total_events",
+        "num_views",
+        "num_addtocart",
+        "num_transactions",
+        "num_unique_items",
+        "num_sessions",
+        "avg_events_per_session",
+        "avg_session_duration_sec",
+        "view_to_cart_rate",
+        "cart_to_purchase_rate",
+        "active_days",
+        "recency_days"
+      ],
+      "horizon_days": 30,
+      "validation_objective": "macro_f1",
+      "validation_score": 0.5961483176395284,
+      "seed": 42,
+      "history_days": 30,
+      "dates": [
+        [
+          "2015-06-02",
+          "2015-06-09"
+        ],
+        [
+          "2015-07-14"
+        ],
+        [
+          "2015-08-18"
+        ]
+      ],
+      "params": {
+        "bootstrap": true,
+        "ccp_alpha": 0.0,
+        "class_weight": "balanced_subsample",
+        "criterion": "gini",
+        "max_depth": 14,
+        "max_features": "sqrt",
+        "max_leaf_nodes": null,
+        "max_samples": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 8,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_estimators": 80,
+        "n_jobs": 5,
+        "oob_score": false,
+        "random_state": 42,
+        "verbose": 0,
+        "warm_start": false
+      }
+    },
+    {
+      "task": "churn",
+      "algorithm": "xgboost",
+      "threshold": 0.5981231927871704,
+      "feature_columns": [
+        "total_events",
+        "num_views",
+        "num_addtocart",
+        "num_transactions",
+        "num_unique_items",
+        "num_sessions",
+        "avg_events_per_session",
+        "avg_session_duration_sec",
+        "view_to_cart_rate",
+        "cart_to_purchase_rate",
+        "active_days",
+        "recency_days"
+      ],
+      "horizon_days": 30,
+      "validation_objective": "macro_f1",
+      "validation_score": 0.6014163185028455,
+      "seed": 42,
+      "history_days": 30,
+      "dates": [
+        [
+          "2015-06-02",
+          "2015-06-09"
+        ],
+        [
+          "2015-07-14"
+        ],
+        [
+          "2015-08-18"
+        ]
+      ],
+      "params": {
+        "objective": "binary:logistic",
+        "base_score": null,
+        "booster": null,
+        "callbacks": null,
+        "colsample_bylevel": null,
+        "colsample_bynode": null,
+        "colsample_bytree": null,
+        "device": null,
+        "early_stopping_rounds": 18,
+        "enable_categorical": true,
+        "eval_metric": "aucpr",
+        "feature_types": null,
+        "feature_weights": null,
+        "gamma": null,
+        "grow_policy": null,
+        "importance_type": null,
+        "interaction_constraints": null,
+        "learning_rate": 0.08,
+        "max_bin": null,
+        "max_cat_threshold": null,
+        "max_cat_to_onehot": null,
+        "max_delta_step": null,
+        "max_depth": 5,
+        "max_leaves": null,
+        "min_child_weight": null,
+        "missing": null,
+        "monotone_constraints": null,
+        "multi_strategy": null,
+        "n_estimators": 180,
+        "n_jobs": 5,
+        "num_parallel_tree": null,
+        "random_state": 42,
+        "reg_alpha": null,
+        "reg_lambda": null,
+        "sampling_method": null,
+        "scale_pos_weight": 0.22059104617727407,
+        "subsample": null,
+        "tree_method": "hist",
+        "validate_parameters": null,
+        "verbosity": null
+      },
+      "best_iteration": 47
+    }
+  ]
+}

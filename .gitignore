@@ -1,0 +1,32 @@
+# Secrets and machine-local configuration
+.env
+.env.*
+*.key
+*.pem
+.aws/
+.codex/
+.agents/
+.vscode/
+.idea/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.log
+*.sqlite*
+*.db
+*.db-*
+phase2/local/*
+!phase2/local/.gitignore
+
+# Downloaded or visitor-level data
+/data/
+/ml_data/
+/features/*.csv
+/features/*.parquet
+/artifacts/phase1/*
+!/artifacts/phase1/run01/
+**/plot_cache/
+*.zip
+/.tools/

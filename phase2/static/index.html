@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mono Supply — Personal audio</title>
+<link rel="stylesheet" href="/static/style.css">
+<script defer src="/static/art.js"></script><script defer src="/static/shop.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="mesh" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.35" fill="#0009"/></pattern></defs></svg>
+<header><a href="/" class="logo"><i></i>mono<span>supply</span></a>
+<nav><a href="#shop">Shop</a><button data-do="info">How it works</button></nav>
+<button class="black" data-do="bag">Bag <b id="qty">0</b></button></header>
+<main>
+<section class="hero">
+<div><small>NEW ARRIVAL &nbsp; / &nbsp; RELAY FM</small><h1>Radio days<br>are back.</h1>
+<button class="black" data-do="view" data-id="1">Explore Relay FM &nbsp; ↗</button></div>
+<div id="featured"></div>
+</section>
+<section class="live" aria-live="polite">
+<div><strong><i></i> Live predictions</strong><p id="visitor">Connecting…</p></div>
+<div id="scores">Open a product to start.</div>
+<button data-do="info" aria-label="About model scores">ⓘ</button>
+</section>
+<section id="shop"><div class="heading"><h2>Shop audio</h2><div id="filters"></div></div>
+<div id="grid"></div></section>
+<footer>Mono Supply &nbsp; / &nbsp; Demo store · No real payments <button data-do="restart">New visitor ↻</button></footer>
+</main>
+<dialog><button class="close" aria-label="Close" data-do="close">×</button><div id="panel"></div><div role="alert" id="error"></div></dialog>
+<div role="status" id="notice" hidden></div>
+</body></html>
