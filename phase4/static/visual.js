@@ -1,5 +1,6 @@
 const $=s=>document.querySelector(s)
 const paths={
+ simulator:'M12 3v4M5 7h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2M8 12v2m8-2v2M9 17h6M1 12v4m22-4v4',
  overview:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
  customers:'M15 21v-2a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v2 M12 7a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0 M16 4a3.5 3.5 0 0 1 0 7 M18 15q4 1 4 6',
  actions:'M13 2 4 14h7l-1 8 10-12h-8z',
@@ -33,7 +34,7 @@ const empty=(s='No events in this range')=>`<div class="empty">${s}</div>`
 const box=(title,content,extra='',cls='')=>`<section class="box ${cls}"><div class="row title"><h2>${title}</h2>${extra}</div>${content}</section>`
 const grid=(heads,rows)=>rows.length?`<div class="scroll"><table><thead><tr>${heads.map(h=>'<th>'+h+'</th>').join('')}</tr></thead><tbody>${rows.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')}</tbody></table></div>`:empty('No matching records')
 const select=(id,opts,chosen)=>`<select id="${id}" aria-label="${id}">${Object.entries(opts).map(([k,v])=>`<option value="${k}" ${k==chosen?'selected':''}>${esc(v)}</option>`).join('')}</select>`
-const customerLink=id=>`<button class="link" data-person="${id}">#${id}</button>`
+const customerLink=id=>`<button class="link" data-person="${id}">${source==='simulated'?'Bot ':''}#${id}</button>`
 function spark(data,c){
  if (!data?.some(v=>v>0)||data.length<2||data.includes(null)) return ''
  const high=Math.max(...data),low=Math.min(...data)

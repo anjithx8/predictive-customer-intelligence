@@ -33,6 +33,7 @@ Run `python -m unittest discover -s tests -v` in the environment at any time. Tw
 | Demo storefront | Flask, SQLite, JavaScript and a simulated checkout | [Store and API](PHASE2_README.md) |
 | Next-best action | Prioritized rules, cooldowns, exposure and response logs | [Decision policy](PHASE3_README.md) |
 | Strata dashboard | Interactive SVG charts, TreeSHAP explanations and CSV exports | [Analytics](PHASE4_README.md) |
+| Customer simulator | Seven bot profiles, controllable sessions and isolated SQLite activity | [Run the simulator](SIMULATOR_README.md) |
 
 [Customer profile](phase4/screenshots/customers.png) · [Action centre](phase4/screenshots/actions.png) · [Model comparison](phase4/screenshots/models.png) · [Funnel](phase4/screenshots/funnel.png) · [Mobile view](phase4/screenshots/mobile.png)
 

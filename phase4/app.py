@@ -1,4 +1,4 @@
-"""Local, read-only dashboard. Start with python -m phase4.app."""
+"""Strata dashboard. Only the isolated simulator accepts writes."""
 import csv
 import sqlite3
 import time
@@ -12,6 +12,7 @@ from flask import Flask, jsonify, request, send_from_directory, abort
 from phase1.data import ROOT,HORIZONS
 from phase3.engine import policy
 from phase3.tracking import unpack
+from simulator.api import install
 from .metrics import DAY, archive, historical, overview, prepare
 from .customers import inspect, predictor
 
@@ -47,6 +48,8 @@ def decisions(db,start,end):
 def create_app(database=DB):
     app = Flask(__name__)
     app.config["TRUSTED_HOSTS"] = ["127.0.0.1","localhost"]
+    app.config["MAX_CONTENT_LENGTH"] = 2048
+    simulator = install(app, database)
 
     @app.after_request
     def headers(response):
@@ -73,9 +76,9 @@ def create_app(database=DB):
         if section not in ("overview","customers","actions","funnel"):
             abort(404)
         source = request.args.get("source","archive")
-        if source not in ("live","archive"):
+        if source not in ("live","archive","simulated"):
             abort(400)
-        live = source=="live"
+        live = source!="archive"
         if section=="actions" and not live:
             abort(400)
         try:
@@ -88,7 +91,7 @@ def create_app(database=DB):
             abort(400)
         cutoff = min(now+1,(end+1)*DAY)
         if live:
-            target = Path(database)
+            target = simulator.storage.path if source=="simulated" else Path(database)
             with closing(sqlite3.connect(target.resolve().as_uri()+"?mode=ro",uri=True)
                          if target.exists() else sqlite3.connect(":memory:")) as db:
                 db.execute("BEGIN")
@@ -112,4 +115,8 @@ def create_app(database=DB):
 
 
 if __name__=="__main__":
-    create_app().run(host="127.0.0.1",port=5051,threaded=False)
+    dashboard = create_app()
+    try:
+        dashboard.run(host="127.0.0.1",port=5051,threaded=False)
+    finally:
+        dashboard.extensions["simulator"].close()

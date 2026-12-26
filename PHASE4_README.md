@@ -1,5 +1,7 @@
 # Strata — Customer Intelligence Dashboard
 
+The **Simulator** tab runs independent shopper sessions. Select **Simulated · Bots** to inspect synthetic activity separately from store visitors. Only simulator controls write to the isolated bot database. See the [simulator guide](SIMULATOR_README.md) for controls, reset safeguards and updated test results.
+
 [Desktop overview](phase4/screenshots/overview.png) · [Mobile overview](phase4/screenshots/mobile.png) · [Customer profile](phase4/screenshots/customers.png) · [Action centre](phase4/screenshots/actions.png) · [Model comparison](phase4/screenshots/models.png) · [Funnel](phase4/screenshots/funnel.png)
 
 ## Start locally

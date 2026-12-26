@@ -21,6 +21,7 @@ function exportData(){
  if(section==='actions')rows=actionRows()
  if(section==='funnel')rows=data.products
  if(section==='models')rows=modelRows()
+ if(section==='simulator')return download(data.log,'recent-'+today())
  if(rows.length)download(rows,section==='models'?task:from+'-'+to)
 }
 $('#export').onclick=exportData
@@ -61,6 +62,7 @@ document.addEventListener('click',e=>{
  if(d.matrix){modelIndex=+d.matrix;models();$('.matrix').scrollIntoView({block:'nearest'})}
 })
 screenEl.onchange=e=>{
+ if(section==='simulator')return
  const {id,value}=e.target
  if(id==='metric')metric=+value
  if(id==='sort')sort=value
@@ -72,7 +74,7 @@ screenEl.onchange=e=>{
 let timer
 window.onresize=()=>{clearTimeout(timer);timer=setTimeout(plot,100)}
 setInterval(()=>{
- if(!live()||document.hidden||$('#range').open||document.activeElement.matches('input')||!data)return
+ if(section==='simulator'||!live()||document.hidden||$('#range').open||document.activeElement.matches('input')||!data)return
  if(section==='customers'&&$('#search input')?.value!==person)return
  load(true)
 },15000)
